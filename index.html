@@ -1,0 +1,2572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Djaber LOUHAIDIA - Innovator | IT Specialist | Robotics & AI Enthusiast</title>
+    <link rel="icon" href="https://files.catbox.moe/cm4m86.png" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #111827;
+            --bg-secondary-color: #1f2937;
+            --header-bg: rgba(17, 24, 39, 0.95);
+            --text-primary-color: #E5E7EB;
+            --text-secondary-color: #9ca3af;
+            --border-color: #374151;
+            --accent-color: #38BDF8;
+            --accent-text-color: #111827;
+            --glass-bg: rgba(31, 41, 55, 0.6);
+            --glass-hover-bg: rgba(31, 41, 55, 0.8);
+            --logo-text-color: #ffffff;
+        }
+
+        html.light {
+            --bg-color: #f9fafb;
+            --bg-secondary-color: #f3f4f6;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --text-primary-color: #1f2937;
+            --text-secondary-color: #4b5563;
+            --border-color: #d1d5db;
+            --accent-color: #0ea5e9;
+            --accent-text-color: #ffffff;
+            --glass-bg: rgba(243, 244, 246, 0.7);
+            --glass-hover-bg: rgba(229, 231, 235, 0.9);
+            --logo-text-color: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary-color);
+            transition: background-color 0.3s, color 0.3s;
+            overflow: hidden; /* CHANGED: Lock scroll initially to prevent scrolling during load */
+        }
+        body.loaded {
+            overflow-y: auto; /* CHANGED: Enable vertical scroll when loaded */
+            overflow-x: hidden; /* Keep horizontal scroll hidden */
+        }
+        .section {
+            padding: 4rem 1rem;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        @media (min-width: 768px) {
+            .section { padding: 6rem 1rem; }
+        }
+        .section-secondary {
+             background-color: var(--bg-secondary-color);
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .glassmorphism {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        html.light .glassmorphism {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .glassmorphism:hover {
+            background: var(--glass-hover-bg);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .tagline {
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        /* Centered Timeline for Mobile & Desktop */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+        
+        .timeline-item, .leadership-card, .participation-card {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .timeline-item.visible, .leadership-card.visible, .participation-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-clickable {
+            cursor: pointer;
+        }
+        .project-card .project-details {
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        .project-card:hover .project-details {
+            transform: translateY(0);
+        }
+        .nav-link {
+            transition: color 0.3s;
+            color: var(--text-secondary-color);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-color);
+        }
+        
+        .achievement-card {
+            background: var(--bg-secondary-color);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            perspective: 1500px;
+            transition: all 0.5s ease;
+            height: 280px; /* Fixed height for grid consistency */
+        }
+        .achievement-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s;
+            transform-style: preserve-3d;
+        }
+        .achievement-card:hover .achievement-card-inner {
+            transform: rotateY(180deg);
+        }
+        /* Tap to flip for mobile */
+        .achievement-card.flipped .achievement-card-inner {
+            transform: rotateY(180deg);
+        }
+        .achievement-card-front, .achievement-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .achievement-card-front {
+            z-index: 2;
+        }
+        .achievement-card-back {
+            background: linear-gradient(145deg, #0f769b, var(--accent-color));
+            transform: rotateY(180deg);
+            color: #fff;
+        }
+        .achievement-card .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        .achievement-card h3 {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--text-primary-color);
+        }
+        .achievement-card-back h3 {
+            color: #fff;
+        }
+        .achievement-card .subtitle {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-secondary-color);
+        }
+        .achievement-card-back h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        .achievement-card-back p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        .achievement-card-back ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            text-align: left;
+        }
+        .achievement-card-back li {
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .achievement-card-back li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .first-place { color: #facc15; }
+        .second-place { color: #d1d5db; }
+        .third-place { color: #fb923c; }
+        .fourth-place { color: #93c5fd; }
+        .fifth-place { color: #86efac; }
+
+        /* SKILLS LAYOUT - UPDATED FOR MOBILE */
+        .skills-container {
+            position: relative;
+            /* Mobile First: 2-Column Grid */
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding: 2rem 0;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .skills-container .glass {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1.1; /* Slightly taller than square */
+            background: linear-gradient(#fff2, transparent);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        /* Very small screens: 1 Column */
+        @media (max-width: 400px) {
+            .skills-container {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+            .skills-container .glass {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+        }
+
+        html.light .skills-container .glass {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .skills-container .glass::before {
+            content: attr(data-text);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-primary-color);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 0 0 1rem 1rem;
+        }
+        .skills-container .glass i {
+            font-size: 3.5rem;
+            color: var(--text-primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* DESKTOP STYLES (>900px) - THE 3D ROW EFFECT */
+        @media (min-width: 900px) {
+            .skills-container { 
+                display: flex;
+                flex-wrap: nowrap;
+                gap: 0;
+                max-width: none;
+                min-height: 300px; /* Reduced height to remove empty space */
+                justify-content: center; /* Ensure horizontal centering */
+                align-items: center; /* Ensure vertical centering */
+                padding: 20px 0; /* Reduced padding */
+            }
+            .skills-container .glass {
+                width: 200px;
+                height: 220px;
+                aspect-ratio: auto;
+                margin: 0 -45px;
+                transform: rotate(calc(var(--r) * 1deg));
+                box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+                transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), margin 0.6s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s;
+            }
+            .skills-container:hover .glass {
+                transform: rotate(0deg);
+                margin: 0 15px;
+            }
+            
+            /* Staggered Animation on Hover */
+            .skills-container:hover .glass:nth-child(1) { transition-delay: 0s; }
+            .skills-container:hover .glass:nth-child(2) { transition-delay: 0.1s; }
+            .skills-container:hover .glass:nth-child(3) { transition-delay: 0.2s; }
+            .skills-container:hover .glass:nth-child(4) { transition-delay: 0.3s; }
+
+            .skills-container .glass:hover {
+                transform: scale(1.1) rotate(0deg);
+                z-index: 10;
+                transition-delay: 0s; /* Immediate response on direct card hover */
+                background: var(--glass-hover-bg);
+            }
+            .skills-container .glass i {
+                font-size: 4em;
+                margin-bottom: 0;
+            }
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            width: 90%;
+            max-height: 90vh; /* Added to prevent overflow */
+            overflow-y: auto; /* Added to allow scrolling */
+            z-index: 101;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.4s ease;
+            position: relative;
+        }
+        html.light .modal-content {
+             border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .modal-overlay.visible .modal-content {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-secondary-color);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-close:hover {
+            color: var(--text-primary-color);
+        }
+        
+        /* UPDATED SKILLS MODAL LAYOUT */
+        .skill-tags-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            width: 100%;
+            padding: 1rem 0;
+        }
+        .skill-tag {
+            background: rgba(31, 41, 55, 0.4);
+            backdrop-filter: blur(5px);
+            color: var(--text-primary-color);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 1.25rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInTag 0.5s forwards;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        html.light .skill-tag {
+             background: rgba(255, 255, 255, 0.6);
+             color: #0369a1;
+             border-color: rgba(14, 165, 233, 0.2);
+             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .skill-tag:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.2);
+        }
+        .skill-tag:hover::before {
+            opacity: 1;
+        }
+        html.light .skill-tag:hover {
+             background: rgba(255, 255, 255, 0.9);
+             color: #0284c7;
+             box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.15);
+        }
+        @keyframes fadeInTag {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .button {
+            margin: 0;
+            height: auto;
+            background: transparent;
+            padding: 0;
+            border: none;
+            cursor: pointer;
+            --text-stroke-color: rgba(229, 231, 235, 0.6);
+            --animation-color: var(--accent-color);
+            --fs-size: 1.875rem;
+            letter-spacing: 3px;
+            text-decoration: none;
+            font-size: var(--fs-size);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            position: relative;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-stroke-color);
+        }
+        html.light .button {
+            --text-stroke-color: rgba(55, 65, 81, 0.6);
+        }
+        .button .hover-text {
+            position: absolute;
+            box-sizing: border-box;
+            color: var(--animation-color);
+            width: 0%;
+            inset: 0;
+            border-right: 6px solid var(--animation-color);
+            overflow: hidden;
+            transition: 0.5s;
+            -webkit-text-stroke: 1px var(--animation-color);
+        }
+        .button:hover .hover-text {
+            width: 100%;
+            filter: drop-shadow(0 0 23px var(--animation-color));
+        }
+        @media (max-width: 768px) {
+            .button { --fs-size: 0.8rem; letter-spacing: 1px; }
+        }
+        
+        .about-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .about-tab {
+            background: rgba(55, 65, 81, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        html.light .about-tab {
+            background: rgba(209, 213, 219, 0.4);
+            border-color: rgba(0,0,0,0.1);
+        }
+        .about-tab:hover {
+            background: rgba(55, 65, 81, 0.7);
+            color: #fff;
+        }
+        html.light .about-tab:hover {
+            background: rgba(209, 213, 219, 0.7);
+            color: var(--text-primary-color);
+        }
+        .about-tab.active {
+            background: var(--accent-color);
+            color: var(--accent-text-color);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+        .about-content { display: none; }
+        .about-content.active { display: block; animation: fadeIn 0.6s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Education Road - Vertical on Mobile, Horizontal on Desktop */
+        .education-road-container {
+            position: relative;
+            width: 100%;
+            padding: 2rem 0;
+            display: flex;
+            justify-content: center;
+        }
+        .milestone-wrapper {
+            display: flex;
+            flex-direction: column; /* Vertical by default (Mobile) */
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        .road-line {
+            position: absolute;
+            background: var(--border-color);
+            /* Vertical line style for mobile */
+            top: 0; 
+            bottom: 0; 
+            left: 50%; 
+            width: 4px; 
+            height: 100%; 
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        .milestone {
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+        html.light .milestone { border-color: rgba(0,0,0,0.1); }
+        .milestone:hover {
+            transform: scale(1.05);
+            background: var(--glass-hover-bg);
+        }
+        .milestone .icon { font-size: 2rem; color: var(--accent-color); margin-bottom: 0.75rem; }
+        .milestone h3 { font-weight: bold; color: var(--text-primary-color); font-size: 1.125rem; margin-bottom: 0.25rem; }
+        .milestone p { color: var(--text-secondary-color); font-size: 0.875rem; line-height: 1.4; }
+        .milestone .date { font-size: 0.75rem; color: var(--text-secondary-color); margin-top: 0.75rem; }
+
+        @media (min-width: 768px) {
+            .education-road-container {
+                padding: 4rem 0;
+                overflow-x: auto;
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+                display: block; /* Reset to block for scrolling */
+            }
+            .education-road-container::-webkit-scrollbar { display: none; }
+            
+            .milestone-wrapper {
+                display: inline-flex; /* Horizontal layout */
+                flex-direction: row;
+                width: auto;
+                max-width: none;
+                gap: 0;
+                padding: 2rem 5%;
+            }
+            
+            .road-line {
+                /* Horizontal line style for desktop */
+                top: 50%;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                bottom: auto;
+                transform: translateY(-50%);
+            }
+            
+            .milestone {
+                width: 280px;
+                flex-shrink: 0;
+                margin: 0 1.5rem;
+            }
+            
+            .milestone::before {
+                content: '';
+                position: absolute;
+                width: 3px;
+                height: 30px;
+                background-color: var(--accent-color);
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .milestone-wrapper .milestone:nth-child(odd) { margin-bottom: 60px; }
+            .milestone-wrapper .milestone:nth-child(odd)::before { top: 100%; }
+            .milestone-wrapper .milestone:nth-child(even) { margin-top: 60px; }
+            .milestone-wrapper .milestone:nth-child(even)::before { bottom: 100%; }
+            
+            .milestone::after {
+                content: '';
+                position: absolute;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: var(--bg-color);
+                border: 3px solid var(--accent-color);
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1;
+            }
+            .milestone-wrapper .milestone:nth-child(odd)::after { top: calc(100% + 27px); }
+            .milestone-wrapper .milestone:nth-child(even)::after { bottom: calc(100% + 27px); }
+        }
+
+        .certificate-card {
+            background: var(--bg-secondary-color);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .certificate-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .certificate-card .icon { font-size: 3rem; color: var(--accent-color); margin-bottom: 1rem; text-shadow: 0 0 15px rgba(56, 189, 248, 0.5); }
+        .certificate-card h3 { font-size: 1.5rem; font-weight: bold; color: var(--text-primary-color); margin-bottom: 0.5rem; }
+        .certificate-card p { color: var(--text-secondary-color); font-size: 1rem; line-height: 1.5; }
+        .certificate-card .date {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-color);
+            color: var(--accent-text-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 100px;
+            height: 100px;
+            background: rgba(56, 189, 248, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        .certificate-card:hover::before { transform: rotate(45deg) scale(1.2); }
+
+        .creation-list-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--text-secondary-color);
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+        .creation-list-item:hover {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+        }
+        .creation-list-item.active {
+            border-left-color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--text-primary-color);
+            font-weight: 700;
+            transform: translateX(10px);
+        }
+        .creation-content { display: none; min-height: 200px; }
+        .creation-content.active { display: block; animation: fadeIn 0.6s ease-in-out; }
+        .creation-content h4 { font-size: 1.5rem; font-weight: bold; color: var(--text-primary-color); margin-bottom: 0.75rem; }
+        .creation-content p { color: var(--text-secondary-color); line-height: 1.7; }
+
+        .social-icon-wrapper { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+        .social-link {
+            --color: #E5E7EB;
+            --hover-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 80px;
+            height: 80px;
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            font-size: 2.25rem;
+            color: var(--color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        html.light .social-link { --color: #374151; border-color: rgba(0,0,0,0.1); }
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-color);
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.4s ease;
+            z-index: -1;
+        }
+        .social-link:hover::before { transform: scale(1.1); }
+        .social-link:hover { color: var(--hover-color); }
+
+        /* SCROLLABLE LIST FOR WEBSITES */
+        .scrollable-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        .scrollable-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollable-list::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+        }
+        .scrollable-list::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 3px;
+        }
+
+        /* Contact Form */
+        .form-input {
+            width: 100%;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary-color);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.5);
+        }
+        .form-input::placeholder { color: var(--text-secondary-color); }
+        .error-message { color: #f87171; font-size: 0.875rem; margin-top: 0.25rem; }
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: var(--accent-text-color);
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .submit-btn:hover { background-color: #0c98d8; transform: scale(1.05); }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(200%);
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 200;
+            transition: transform 0.5s ease-in-out;
+        }
+        #toast.show { transform: translateX(-50%) translateY(0); }
+        #toast.success { background-color: #10b981; }
+        #toast.error { background-color: #ef4444; }
+        #toast.info { background-color: #3b82f6; } /* blue-500 */
+
+        /* Hero Entry Animations */
+        @keyframes reveal {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        #hero-name span {
+            display: inline-block;
+            opacity: 0;
+            animation: reveal 0.5s forwards;
+        }
+
+        #hero-slogan {
+            opacity: 0;
+            animation: fadeIn 1s forwards 1s; /* Starts after name animation */
+        }
+        
+        /* Preloader Styles */
+        #preloader {
+            z-index: 200;
+            background-color: #0D0208;
+            transform-origin: center;
+        }
+        #preloader.hidden {
+            display: none;
+        }
+
+        /* NEW: DIGITAL DATA CORRUPTION GLITCH STYLE */
+        @keyframes digital-corruption {
+            0% {
+                transform: translate(0) scale(1);
+                opacity: 1;
+                clip-path: inset(0 0 0 0);
+                filter: none;
+            }
+            15% {
+                transform: translate(-15px, 5px) skewX(5deg);
+                filter: invert(1) contrast(1.5); /* Flash White */
+                clip-path: inset(10% 0 60% 0); /* Slice top/bottom */
+            }
+            30% {
+                transform: translate(15px, -5px) skewX(-5deg);
+                filter: invert(0);
+                clip-path: inset(70% 0 5% 0); /* Different Slice */
+            }
+            45% {
+                transform: translate(-10px, 10px);
+                filter: hue-rotate(90deg) contrast(1.2);
+                clip-path: inset(20% 0 20% 0); /* Center Slice */
+            }
+            60% {
+                transform: scale(1.1);
+                filter: invert(1);
+                opacity: 1;
+                clip-path: inset(0 0 0 0);
+            }
+            80% {
+                transform: scale(1.2);
+                filter: blur(4px);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.5);
+                filter: blur(10px);
+                opacity: 0;
+            }
+        }
+
+        #preloader.glitch-out {
+            animation: digital-corruption 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        /* SYSTEM LOADER (SPINNER) STYLES */
+        #system-loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            inset: 0;
+            z-index: 201; /* Above terminal */
+        }
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(0, 255, 0, 0.1);
+            border-left-color: #00ff00;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #terminal {
+            width: 90%;
+            max-width: 600px;
+            height: 350px;
+            background: #0D0208;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: none; /* Hidden initially, waits for sound */
+        }
+        #terminal.active {
+            display: block; /* Show when active */
+        }
+        .terminal-header {
+            background: #252525;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+        }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+        .terminal-body {
+            padding: 1rem;
+            height: calc(100% - 34px);
+            overflow-y: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.875rem;
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+        }
+        .terminal-line {
+            opacity: 0;
+            white-space: pre-wrap;
+            animation: fadeIn 0.5s forwards;
+        }
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background: #00ff00;
+            animation: blink 1s steps(1) infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        
+        #header-logo img {
+             transition: transform 0.6s ease-in-out;
+        }
+        #header-logo:hover img {
+            transform: rotate(360deg);
+        }
+
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 flex flex-col justify-center items-center" style="background-color: #0D0208;">
+        
+        <!-- Rotating System Loader -->
+        <div id="system-loader">
+            <div class="loader-ring mb-6"></div>
+            <p id="loader-msg" class="text-green-500 font-mono text-sm tracking-widest">INITIALIZING AUDIO SUBSYSTEM...</p>
+            <p id="click-prompt" class="text-gray-500 font-mono text-xs mt-4 hidden animate-pulse">[ CLICK ANYWHERE TO START ]</p>
+        </div>
+
+        <div id="terminal">
+            <div class="terminal-header">
+                <div class="terminal-button red"></div>
+                <div class="terminal-button yellow"></div>
+                <div class="terminal-button green"></div>
+            </div>
+            <div id="terminal-body" class="terminal-body">
+                <!-- Terminal lines will be injected by JavaScript -->
+            </div>
+        </div>
+        <audio id="loading-sound" src="https://files.catbox.moe/rdz7gh.wav" preload="auto"></audio>
+    </div>
+    
+    <script>
+        // This script must run immediately to start the preloader and audio
+        (function() {
+            const preloader = document.getElementById('preloader');
+            const systemLoader = document.getElementById('system-loader');
+            const clickPrompt = document.getElementById('click-prompt');
+            const loaderMsg = document.getElementById('loader-msg');
+            const loadingSound = document.getElementById('loading-sound');
+            const terminal = document.getElementById('terminal');
+            const terminalBody = document.getElementById('terminal-body');
+            
+            // Fallback: Force entry if stuck for too long (15s)
+            setTimeout(() => {
+                 if (!preloader.classList.contains('hidden') && !document.body.classList.contains('loaded')) {
+                     startSystemSequence();
+                 }
+            }, 15000);
+
+            // Function to transition from loader to terminal
+            function startSystemSequence() {
+                if (systemLoader.style.display === 'none') return; // Prevent double trigger
+                
+                // Hide rotating loader
+                systemLoader.style.display = 'none';
+                // Show terminal
+                terminal.classList.add('active');
+                
+                // Start typing logic
+                typeLine();
+            }
+
+            // Attempt to play sound immediately
+            const playPromise = loadingSound.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    // Autoplay started successfully
+                    loaderMsg.textContent = "SYSTEM ACCESSED";
+                    setTimeout(startSystemSequence, 500);
+                })
+                .catch(error => {
+                    // Autoplay was blocked
+                    loaderMsg.textContent = "USER INTERACTION REQUIRED";
+                    clickPrompt.classList.remove('hidden');
+                    
+                    const unlockSystem = () => {
+                        loadingSound.play();
+                        startSystemSequence();
+                        // Remove listeners to prevent multiple clicks
+                        window.removeEventListener('click', unlockSystem);
+                        window.removeEventListener('touchstart', unlockSystem);
+                        window.removeEventListener('keydown', unlockSystem);
+                    };
+
+                    window.addEventListener('click', unlockSystem);
+                    window.addEventListener('touchstart', unlockSystem);
+                    window.addEventListener('keydown', unlockSystem);
+                });
+            }
+            
+            const lines = [
+                "Booting DJABER.OS v2.5...",
+                "Initializing kernel...",
+                "Loading drivers... [OK]",
+                "Mounting file systems... [OK]",
+                "Starting innovation daemons: [AI] [Robotics] [IoT]",
+                "Compiling portfolio assets...",
+                "Decompressing project data... 100%",
+                "Launching graphical interface...",
+                "Welcome, user."
+            ];
+            let lineIndex = 0;
+            let charIndex = 0;
+
+            function typeLine() {
+                if (lineIndex < lines.length) {
+                    const line = lines[lineIndex];
+                    const lineEl = document.createElement('div');
+                    lineEl.className = 'terminal-line';
+                    terminalBody.appendChild(lineEl);
+                    
+                    function typeChar() {
+                        if (charIndex < line.length) {
+                            lineEl.textContent += line[charIndex];
+                            charIndex++;
+                            setTimeout(typeChar, 15); 
+                        } else {
+                            lineIndex++;
+                            charIndex = 0;
+                            setTimeout(typeLine, Math.random() * 150 + 50); 
+                        }
+                        if (terminalBody) {
+                           terminalBody.scrollTop = terminalBody.scrollHeight;
+                        }
+                    }
+                    typeChar();
+                } else {
+                    const cursor = document.createElement('span');
+                    cursor.className = 'cursor';
+                    if (terminalBody && terminalBody.lastChild) {
+                        terminalBody.lastChild.appendChild(cursor);
+                    }
+                     // Wait 2.5 seconds so you can clearly read "Welcome, user."
+                    setTimeout(() => {
+                        // Enable scrolling on body immediately so content is ready behind the glitch
+                        document.body.classList.add('loaded');
+
+                        // Trigger The New Digital Glitch Effect
+                        preloader.classList.add('glitch-out');
+
+                        // Wait for animation (0.8s + small buffer) then hide completely
+                        setTimeout(() => {
+                            preloader.classList.add('hidden');
+                        }, 900); 
+                    }, 2500); 
+                }
+            }
+            
+            // typeLine() is now called by startSystemSequence()
+        })();
+    </script>
+    
+    <audio id="logo-click-sound" src="https://files.catbox.moe/z7e1hy.wav" preload="auto"></audio>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 backdrop-blur-sm" style="background-color: var(--header-bg); border-bottom: 1px solid var(--border-color)">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#hero" id="header-logo" class="h-10 w-auto">
+                        <img src="https://files.catbox.moe/cm4m86.png" alt="Logo" class="h-full w-full object-contain">
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#about" class="nav-link px-3 py-2 rounded-md text-sm font-medium">About</a>
+                    <a href="#education" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Education</a>
+                    <a href="#journey" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Journey</a>
+                    <a href="#achievements" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Achievements</a>
+                    <a href="#projects" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                    <a href="#creations" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Creations</a>
+                    <a href="#skills" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                    <a href="#leadership" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Leadership</a>
+                    <a href="#contact" class="nav-link px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    <button id="theme-toggle" class="ml-4" style="color: var(--text-secondary-color)">
+                        <i class="fas fa-sun text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button & Theme Toggle -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="mobile-theme-toggle" style="color: var(--text-secondary-color)">
+                        <i class="fas fa-sun text-xl"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-2xl focus:outline-none transition-transform active:scale-95" style="color: var(--text-primary-color)">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 w-full shadow-xl transition-all duration-300 ease-in-out border-b border-gray-700" style="background-color: var(--bg-secondary-color);">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#about" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">About</a>
+                <a href="#education" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Education</a>
+                <a href="#journey" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Journey</a>
+                <a href="#achievements" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Achievements</a>
+                <a href="#projects" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Projects</a>
+                <a href="#creations" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Creations</a>
+                <a href="#skills" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Skills</a>
+                <a href="#leadership" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Leadership</a>
+                <a href="#contact" class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium hover:bg-gray-700 hover:text-sky-400 transition-colors" style="color: var(--text-primary-color)">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="h-screen flex items-center justify-center text-center relative overflow-hidden" style="background-color: var(--bg-secondary-color)">
+        <div class="absolute inset-0 bg-grid-gray-700/20 [mask-image:linear-gradient(to_bottom,white_5%,transparent_95%)]"></div>
+        <div class="z-10 px-4">
+            <!-- Mobile Responsive Name -->
+            <h1 id="hero-name" class="text-3xl sm:text-5xl md:text-7xl font-extrabold mb-4 overflow-hidden break-words" style="color: var(--text-primary-color)">
+                <span>D</span><span>j</span><span>a</span><span>b</span><span>e</span><span>r</span><span>&nbsp;</span><span>L</span><span>O</span><span>U</span><span>H</span><span>A</span><span>I</span><span>D</span><span>I</span><span>A</span>
+            </h1>
+            <div class="mb-8" id="hero-slogan">
+                <button class="button" data-text="&nbsp;Where&nbsp;Technology&nbsp;Meets&nbsp;Innovation&nbsp;">
+                    <span class="actual-text">&nbsp;Where&nbsp;Technology&nbsp;Meets&nbsp;Innovation&nbsp;</span>
+                    <span aria-hidden="true" class="hover-text">&nbsp;Where&nbsp;Technology&nbsp;Meets&nbsp;Innovation&nbsp;</span>
+                </button>
+                <audio id="slogan-audio" src="https://files.catbox.moe/z7e1hy.wav" preload="auto"></audio>
+            </div>
+
+            <!-- REVISED BUTTONS: CV & WhatsApp -->
+            <div class="mb-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button id="view-cv-btn" class="group relative inline-flex items-center justify-center px-8 py-3 font-bold text-white transition-all duration-200 bg-sky-500 font-lg rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500 hover:bg-sky-600 hover:scale-105 shadow-lg hover:shadow-sky-500/50 w-full sm:w-auto">
+                    <i class="fas fa-file-alt mr-2"></i>
+                    View My CV (ATS)
+                    <div class="absolute inset-0 rounded-full ring-2 ring-white/20 group-hover:ring-white/40 animate-pulse"></div>
+                </button>
+                
+                <a href="https://wa.me/213674009476" target="_blank" class="group relative inline-flex items-center justify-center px-8 py-3 font-bold text-white transition-all duration-200 bg-green-500 font-lg rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 hover:bg-green-600 hover:scale-105 shadow-lg hover:shadow-green-500/50 w-full sm:w-auto">
+                    <i class="fab fa-whatsapp mr-2"></i>
+                    Get In Touch
+                </a>
+            </div>
+
+            <div class="flex justify-center space-x-6 text-2xl">
+                <a href="#contact" class="transition-colors" style="color: var(--text-secondary-color)"><i class="fas fa-envelope"></i></a>
+                <a href="#contact" class="transition-colors" style="color: var(--text-secondary-color)"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 animate-bounce">
+            <a href="#about"><i class="fas fa-chevron-down text-2xl" style="color: var(--text-secondary-color)"></i></a>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--text-primary-color)">Who I Am</h2>
+            <div class="max-w-4xl mx-auto glassmorphism p-8">
+                <div class="about-tabs">
+                    <button class="about-tab active" data-tab="innovator"><i class="fas fa-lightbulb mr-2"></i>The Innovator</button>
+                    <button class="about-tab" data-tab="developer"><i class="fas fa-code mr-2"></i>The Developer</button>
+                    <button class="about-tab" data-tab="designer"><i class="fas fa-cube mr-2"></i>The 3D Designer</button>
+                    <button class="about-tab" data-tab="leader"><i class="fas fa-user-tie mr-2"></i>The Leader</button>
+                    <button class="about-tab" data-tab="technician"><i class="fas fa-tools mr-2"></i>The Technician</button>
+                </div>
+                <div class="text-lg text-center leading-relaxed" style="color: var(--text-secondary-color)">
+                    <div id="innovator" class="about-content active">
+                        <p>I am a 22-year-old innovator at my core, driven by a mission to create technology that empowers people and solves real-world problems. My journey is fueled by a passion for robotics, renewable energy, and electronics, leading to a strong record of achievements in national competitions and a constant drive to build a smarter, more sustainable future.</p>
+                    </div>
+                    <div id="developer" class="about-content">
+                        <p>As a developer and IT specialist, I thrive on building intelligent systems. From programming microcontrollers for complex IoT devices to implementing AI solutions for advanced robotics, my passion lies in writing code that bridges the gap between the digital and physical worlds. I specialize in creating robust, efficient, and scalable solutions.</p>
+                    </div>
+                    <div id="designer" class="about-content">
+                        <p>In the realm of 3D design, I bring ideas to life. Using industry-standard modeling and simulation tools, I've designed intricate concepts for industrial projects and developed prototypes from the ground up. My focus is on creating detailed, functional, and visually compelling virtual models that are ready for real-world application.</p>
+                    </div>
+                    <div id="leader" class="about-content">
+                        <p>My journey is also one of leadership. I've had the privilege of founding and co-founding multiple ventures and scientific clubs, including D3D and the prestigious ALPHA Club, which won over 50 awards. I am passionate about building and managing talented teams, driving projects from initial concept to successful completion.</p>
+                    </div>
+                    <div id="technician" class="about-content">
+                        <p>Beyond code and design, I am a hands-on technician with certified skills in electronics, motherboard diagnostics, and smartphone repair. I possess a deep understanding of hardware architecture and enjoy the challenge of troubleshooting complex technical problems, ensuring systems run at peak performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certificates -->
+    <section id="education" class="section section-secondary">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--text-primary-color)">Academic Education</h2>
+            <div class="education-road-container flex justify-center">
+                <div class="milestone-wrapper">
+                    <div class="road-line"></div>
+                    <div class="milestone">
+                        <div class="icon"><i class="fas fa-school"></i></div>
+                        <h3>Secondary School</h3>
+                        <p>Final Grade, Scientific Student</p>
+                        <p class="date">2018 - 2021</p>
+                    </div>
+                    <div class="milestone">
+                        <div class="icon"><i class="fas fa-award"></i></div>
+                        <h3>IT Technician</h3>
+                        <p>Ranked #1st in class</p>
+                        <p class="date">2022 - 2024</p>
+                    </div>
+                    <div class="milestone">
+                        <div class="icon"><i class="fas fa-user-graduate"></i></div>
+                        <h3>Higher IT Specialist</h3>
+                        <p>Currently in progress</p>
+                        <p class="date">2025 - 2026</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-4xl font-bold text-center mt-20 mb-12" style="color: var(--text-primary-color)">Technical Certifications</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="certificate-card">
+                    <div class="date">2024</div>
+                    <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Phones Repair</h3>
+                    <p>Comprehensive training in both Software & Hardware troubleshooting for modern smartphones.</p>
+                </div>
+                <div class="certificate-card">
+                    <div class="date">2024</div>
+                    <div class="icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Motherboard Repair</h3>
+                    <p>Specialized in DC-level diagnostics, including short circuit and component failure detection.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Professional Journey -->
+    <section id="journey" class="section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-20" style="color: var(--text-primary-color)">Professional Journey</h2>
+            <div class="relative max-w-5xl mx-auto timeline">
+                
+                <!-- 2020 -->
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Gaming Room Assistant" data-details="Assisted players with game setups, managed transactions, and provided general help services to ensure a smooth and enjoyable gaming experience for all customers in Annaba.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-sky-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">20</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Gaming Room Assistant</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Player assistance & services - Annaba</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Graphic Designer" data-details="Utilized Photoshop to create basic graphic designs for various clients and personal projects in Souk Ahras, developing foundational skills in visual communication.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-sky-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">20</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Graphic Designer</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Photoshop basics - Souk Ahras</p>
+                    </div>
+                </div>
+                 <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Audio/Video Editing" data-details="Learned and applied fundamental audio and video editing techniques for various projects in Annaba, gaining experience in storytelling and post-production workflows.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-sky-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">20</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Audio/Video Editing</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Editing techniques - Annaba</p>
+                    </div>
+                </div>
+
+                <!-- 2021 -->
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="3D Designer" data-details="Focused on modeling and designing 3D concepts for various industrial projects in Souk Ahras. Responsible for creating detailed virtual prototypes and simulations.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-teal-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">21</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">3D Designer</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Industrial projects - Souk Ahras</p>
+                    </div>
+                </div>
+
+                <!-- 2022 -->
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Library Worker" data-details="Assisted students and patrons with research, document preparation (essays, theses, reports), and utilization of Microsoft Office tools in Souk Ahras.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-cyan-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">22</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Library Worker</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Reports, presentations, MS tools - Souk Ahras</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Informatics Store Technician" data-details="Provided technical support at an informatics store, specializing in data recovery, operating system installation and re-installation, and driver management in Souk Ahras.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-cyan-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">22</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Informatics Store</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Data recovery, OS installation - Souk Ahras</p>
+                    </div>
+                </div>
+                 <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="PC Repair Technician" data-details="Offered comprehensive PC repair services, including both software troubleshooting and hardware maintenance and replacement for clients in Souk Ahras.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-cyan-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">22</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">PCs Repair Service</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Software & Hardware PC maintenance - Souk Ahras</p>
+                    </div>
+                </div>
+
+                <!-- 2023 -->
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Freelancer" data-details="Provided a wide range of online services, including managing online payments, handling digital subscriptions, and other freelance administrative tasks for clients in Souk Ahras.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-blue-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">23</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Freelancer</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Online services, payments, subscriptions - Souk Ahras</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Agriculture Certifications" data-details="Obtained certified certificates in Beekeeping from the Agricultural Chamber in Souk Ahras and in Milk & Cheese Production from the Specialized Technological Institute in Guelma.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-blue-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">23</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Agriculture Certifications</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Beekeeping, Milk & Cheese Production - Souk Ahras/Guelma</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Robotics Development" data-details="Engaged in the hands-on development and prototyping of various robots and innovative graduation projects in Souk Ahras, applying skills in electronics and programming.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-blue-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">23</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Robotics Development</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Prototyping & Graduation Projects - Souk Ahras</p>
+                    </div>
+                </div>
+                 <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Security Systems Assistant" data-details="Worked as an installation assistant and administrative worker for a security and surveillance systems company in Souk Ahras, gaining practical field experience.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-blue-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">23</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Security Systems Assistant</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Installation & Administration - Souk Ahras</p>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Ride-hailing Driver" data-details="Worked as a driver for major ride-hailing platforms including Yassir, InDrive, and Heetch in Algiers, demonstrating reliability and excellent time management.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-indigo-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">24</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Ride-hailing Driver</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Yassir, InDrive, Heetch - Algiers</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Delivery Rider" data-details="Operated as a motorcycle delivery rider in Algiers, collaborating with magazines, fast-food restaurants, and various delivery agencies to ensure timely service.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-indigo-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">24</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Delivery Rider</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Motorcycle rider for various agencies - Algiers</p>
+                    </div>
+                </div>
+
+                <!-- 2025 -->
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Store Manager" data-details="Managing operations at the Kolchi-Tech store in Algiers, overseeing sales, customer service, inventory, and staff to ensure business efficiency and growth.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-purple-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">25</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Store Manager</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Kolchi-Tech Store - Algiers</p>
+                    </div>
+                </div>
+                 <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full md:flex-row-reverse" data-title="Smartphone & PC Repair Specialist" data-details="Providing advanced hardware and software maintenance for a wide range of smartphones and PCs in Algiers, specializing in complex diagnostics and repairs.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-purple-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">25</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Smartphone & PC Repair</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Advanced hardware & software maintenance - Algiers</p>
+                    </div>
+                </div>
+                <div class="timeline-item mb-8 flex flex-col md:flex-row md:justify-between items-center w-full" data-title="Website & WebApp Developer" data-details="Developing modern and creative websites and web applications for clients. Focusing on building user-friendly, responsive, and innovative solutions to solve everyday problems.">
+                    <div class="hidden md:block md:w-5/12"></div>
+                    <div class="z-20 flex items-center justify-center order-1 bg-purple-500 shadow-xl w-12 h-12 rounded-full shrink-0"><h1 class="mx-auto font-semibold text-2xl text-white">25</h1></div>
+                    <div class="order-1 glassmorphism w-full md:w-5/12 px-6 py-4 mt-4 md:mt-0 md:ml-0 timeline-clickable">
+                        <h3 class="font-bold text-xl" style="color: var(--text-primary-color)">Website & WebApp Developer</h3>
+                        <p class="text-sm" style="color: var(--text-secondary-color)">Modern and creative solutions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Achievements -->
+    <section id="achievements" class="section section-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center" style="color: var(--text-primary-color)">Key Achievements</h2>
+            <p class="text-center mt-2 mb-12" style="color: var(--text-secondary-color)">(Top 5 classifications mentioned, with many more participations in Forums, Camps, Exhibitions and Tournaments)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+                
+                <div class="achievement-card h-64">
+                    <div class="achievement-card-inner">
+                        <div class="achievement-card-front">
+                            <i class="fas fa-trophy icon first-place"></i>
+                            <h3>1st Place</h3>
+                            <p class="subtitle">6 National Wins</p>
+                        </div>
+                        <div class="achievement-card-back">
+                            <h4>Gold Medal Projects</h4>
+                            <ul>
+                                <li>Smart Home/City (2011)</li>
+                                <li>Solar Tracking System (2012)</li>
+                                <li>Eco Solar Car (2015)</li>
+                                <li>Satellite Broadcasting (2018)</li>
+                                <li>Smart Helping Stick (2024)</li>
+                                <li>Astronomy & AI (2025)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card h-64">
+                    <div class="achievement-card-inner">
+                        <div class="achievement-card-front">
+                            <i class="fas fa-trophy icon second-place"></i>
+                            <h3>2nd Place</h3>
+                            <p class="subtitle">Planets Discovery Rover</p>
+                        </div>
+                        <div class="achievement-card-back">
+                            <h4>Silver Medal Project</h4>
+                             <ul>
+                                <li><strong>Project:</strong> Planets Rover</li>
+                                <li><strong>Location:</strong> Jijel, 2025</li>
+                                <li><strong>Feat:</strong> Advanced autonomous exploration & data analysis.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card h-64">
+                    <div class="achievement-card-inner">
+                        <div class="achievement-card-front">
+                            <i class="fas fa-trophy icon third-place"></i>
+                            <h3>3rd Place</h3>
+                            <p class="subtitle">5 National Wins</p>
+                        </div>
+                        <div class="achievement-card-back">
+                            <h4>Bronze Medal Projects</h4>
+                            <ul>
+                                <li>Solar Power System (2014)</li>
+                                <li>Danger Avoidance Robot (2023)</li>
+                                <li>Smart Radar (2023 & 2024)</li>
+                                <li>Smart Stick for Blinds</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card h-64">
+                    <div class="achievement-card-inner">
+                        <div class="achievement-card-front">
+                            <i class="fas fa-medal icon fourth-place"></i>
+                            <h3>4th Place</h3>
+                            <p class="subtitle">3 National Wins</p>
+                        </div>
+                        <div class="achievement-card-back">
+                             <h4>Notable Recognitions</h4>
+                             <ul>
+                                <li>Traffic Management (2013)</li>
+                                <li>Emergency Response Robot (2023)</li>
+                                <li>Clean Energy System (2022)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card h-64">
+                    <div class="achievement-card-inner">
+                        <div class="achievement-card-front">
+                            <i class="fas fa-award icon fifth-place"></i>
+                            <h3>5th Place</h3>
+                            <p class="subtitle">Smart Radar</p>
+                        </div>
+                        <div class="achievement-card-back">
+                            <h4>Top 5 Project</h4>
+                             <ul>
+                                <li><strong>Project:</strong> Smart Radar</li>
+                                <li><strong>Location:</strong> Tamanrasset, 2022</li>
+                                <li><strong>Feat:</strong> Recognized for its innovative approach.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovations & Projects -->
+    <section id="projects" class="section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center" style="color: var(--text-primary-color)">Innovations & Projects</h2>
+             <p class="text-center mt-2 mb-12" style="color: var(--text-secondary-color)">(17+ Mentioned Projects)</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=AgroBot" data-long-desc="An AI-powered robot designed to optimize greenhouse conditions. AgroBot monitors and controls temperature, humidity, irrigation, and lighting to ensure that plants grow in the best possible environment. By automating these processes, it maximizes yield, reduces human error, and promotes sustainable agriculture.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=AgroBot" alt="AgroBot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">AgroBot</h3><p class="text-gray-300">AI robot for greenhouse automation.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=AgroHouse" data-long-desc="A fully integrated smart greenhouse that works hand-in-hand with AgroBot. AgroHouse combines robotics, IoT, and automation to create a self-sustaining ecosystem where plants thrive efficiently. It provides real-time monitoring and smart adjustments, making modern agriculture more accessible and eco-friendly.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=AgroHouse" alt="AgroHouse" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">AgroHouse</h3><p class="text-gray-300">Smart greenhouse integrated with AgroBot.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Driving+Assistant" data-long-desc="This innovation uses artificial intelligence to analyze facial expressions and signs of drowsiness in real time. When fatigue is detected, it triggers alerts such as vibrations, lights, and alarms to prevent accidents, making driving safer and reducing risks on the road.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Driving+Assistant" alt="Anti-Sleep Driving Assistant" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Anti-Sleep Driving Assistant</h3><p class="text-gray-300">An AI-powered system that detects driver fatigue.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=ECG+System" data-long-desc="A real-time health monitoring system for critical vital signs, particularly ECG readings. The system connects to a healthcare station that can alert medical personnel in emergencies, enabling faster response times and improved patient care.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=ECG+System" alt="ECG Smart System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">ECG Smart System</h3><p class="text-gray-300">Real-time monitoring & emergency alerts.</p></div>
+                </div>
+                 <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Assistive+Tech" data-long-desc="A set of devices designed to assist people with disabilities. The ecosystem includes a smart cane for navigation, a smart ring for health monitoring, and smart glasses for vision assistance and real-time translation. Together, they enhance mobility, safety, and independence for users.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Assistive+Tech" alt="Smart Assistive Accessories" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Smart Assistive Accessories</h3><p class="text-gray-300">Cane, ring, glasses ecosystem for accessibility.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Rescue+Robot" data-long-desc="A disaster-response robot capable of mapping safe paths and detecting hazardous conditions. It guides rescue teams, prioritizes victims based on age and health, and detects toxic gases to ensure safe and efficient emergency operations.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Rescue+Robot" alt="Autonomous Rescue Robot" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Autonomous Rescue Robot</h3><p class="text-gray-300">Disaster rescue mapping & victim prioritization.</p></div>
+                </div>
+                 <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Smart+Radar" data-long-desc="A surveillance system that detects and logs objects and faces in real time. It provides detailed information such as distance, angle, time, and environmental conditions, making it ideal for security, monitoring, and data analysis.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Smart+Radar" alt="Advanced Smart Radar" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Advanced Smart Radar</h3><p class="text-gray-300">Security & historic data logging.</p></div>
+                </div>
+                 <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Robotics+OS" data-long-desc="A suite of software applications for PC and mobile that control and integrate all your smart devices and robots. This ecosystem makes managing multiple projects seamless, user-friendly, and efficient, allowing full remote and automated control.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Robotics+OS" alt="Robotics Ecosystem" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Robotics Ecosystem</h3><p class="text-gray-300">Apps for integration & control.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Solar+Car" data-long-desc="An eco-friendly vehicle that runs entirely on solar energy. The car demonstrates sustainable transportation by converting sunlight into electricity for movement, showing the potential of clean energy in modern mobility.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Solar+Car" alt="Solar-Powered Car" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Solar-Powered Car</h3><p class="text-gray-300">An eco-friendly vehicle running on solar energy.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Wind+Turbine" data-long-desc="A small-scale turbine designed to harness wind energy efficiently. It converts wind into electricity, providing renewable energy solutions that are both eco-friendly and practical for homes and communities.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Wind+Turbine" alt="Wind Turbine" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Wind Turbine</h3><p class="text-gray-300">A small-scale turbine to harness wind energy.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Smart+House" data-long-desc="A fully automated home system that manages lighting, security, temperature, and energy consumption. By integrating IoT devices, the Smart House ensures comfort, efficiency, and sustainable living through intelligent automation.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Smart+House" alt="Smart House" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Smart House</h3><p class="text-gray-300">A fully automated home management system.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Energy+System" data-long-desc="A hardware system designed to monitor and control energy from solar panels, wind turbines, and other renewable sources. It optimizes energy usage, storage, and distribution, maximizing efficiency and enabling sustainable power management.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Energy+System" alt="Smart Renewable Energy Management System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Renewable Energy System</h3><p class="text-gray-300">Monitor and control renewable energy sources.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Water+Sensors" data-long-desc="Sensors that measure water levels in reservoirs. These detectors provide real-time data to prevent overflow, manage water consumption efficiently, and ensure effective usage of this essential resource.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Water+Sensors" alt="Water-Level Detectors" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Water-Level Detectors</h3><p class="text-gray-300">Sensors to measure and manage water levels.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Air+Quality+System" data-long-desc="A monitoring system that measures pollution levels in the air. It continuously calculates air quality and sends alerts when pollution reaches critical levels, helping to protect health and maintain a safe environment.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Air+Quality+System" alt="Air Quality System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Air Quality System</h3><p class="text-gray-300">A system to monitor air pollution levels.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Satellite" data-long-desc="This project successfully transferred real-time audio and video feedback over medium distances. It demonstrates advanced knowledge in communication systems and broadcasting technology.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Satellite" alt="Satellite Broadcasting" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Satellite Broadcasting</h3><p class="text-gray-300">A homemade large-scale satellite for live transmission.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Smart+City" data-long-desc="The Smart City project integrates solar, wind, and smart management systems to create a self-sustaining urban model. It represents a futuristic vision where energy efficiency and intelligent technologies run the entire city.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Smart+City" alt="Smart City" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Smart City</h3><p class="text-gray-300">An intelligent city powered by renewable energy.</p></div>
+                </div>
+                <div class="project-card group relative overflow-hidden rounded-lg shadow-lg cursor-pointer h-64" data-img-src="https://placehold.co/600x400/1f2937/38bdf8?text=Solar+Tracker" data-long-desc="The system holds solar panels and follows the sun’s position across X and Y axes to maximize energy capture. This innovation significantly boosts the efficiency of solar energy collection.">
+                    <img src="https://placehold.co/600x400/1f2937/38bdf8?text=Solar+Tracker" alt="Smart Solar Tracking System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="project-details absolute inset-0 p-6 flex flex-col justify-end bg-gradient-to-t from-black to-transparent"><h3 class="text-2xl font-bold text-white">Smart Solar Tracking System</h3><p class="text-gray-300">A large-scale solar panel tracking structure.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Digital Creations -->
+    <section id="creations" class="section section-secondary">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center" style="color: var(--text-primary-color)">Digital Creations</h2>
+            <p class="text-center mt-2 mb-16" style="color: var(--text-secondary-color)">(A showcase of my featured web apps and websites, with more in development)</p>
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-16">
+                
+                <!-- Web Apps Column -->
+                <div class="glassmorphism p-8">
+                    <h3 class="text-3xl font-bold text-center mb-8 text-sky-400"><i class="fas fa-laptop-code mr-3"></i>Web Apps</h3>
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <!-- Left: List of App Titles -->
+                        <ul class="md:w-1/3 space-y-2">
+                            <li><button class="creation-list-item w-full text-left active" data-target="starkids">STAR KIDS</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="all-safe">ALL-SAFE</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="cuddlebugs">CuddleBugs</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="sira">Sira (Forsa)</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="teldelivery">TEL!VERY</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="profac">PROFAC</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="profit">PROFIT</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="stocki">STOCKI</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="siyana">Siyana</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="tobepro">To-Be-PRO</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="wasfa">WASFA</button></li>
+                        </ul>
+                        <!-- Right: App Details -->
+                        <div class="md:w-2/3 md:pl-4">
+                            <div id="starkids" class="creation-content active">
+                                <h4>STAR KIDS PROJECT</h4>
+                                <p>An educative 3D universe explorer for kids. Uses AI to generate and narrate fun facts and cosmic stories for any selected celestial element, creating an immersive, game-like learning experience.</p>
+                            </div>
+                            <div id="all-safe" class="creation-content">
+                                <h4>Surveillance Management</h4>
+                                <p>A complete app to manage cameras, sensors, and security devices while generating invoices and reports. An all-in-one solution for surveillance and documentation.</p>
+                            </div>
+                            <div id="cuddlebugs" class="creation-content">
+                                <h4>Preschool Management</h4>
+                                <p>Allows preschools to manage children’s data, teachers, schedules, and lesson plans, strengthening school-parent communication and organization.</p>
+                            </div>
+                            <div id="sira" class="creation-content">
+                                <h4>AI-Powered CV Builder</h4>
+                                <p>Provides job seekers with tailored, professional CVs powered by AI, offering suggestions to maximize employability and create standout applications.</p>
+                            </div>
+                            <div id="teldelivery" class="creation-content">
+                                <h4>Delivery Management</h4>
+                                <p>Designed for delivery workers to simplify order tracking, scheduling, and calculations, making deliveries smoother and more professional.</p>
+                            </div>
+                            <div id="profac" class="creation-content">
+                                <h4>Professional Invoicing</h4>
+                                <p>Allows users to generate accurate invoices of all types while supporting multiple calculation methods. A reliable financial management tool.</p>
+                            </div>
+                            <div id="profit" class="creation-content">
+                                <h4>Gym & Athlete Management</h4>
+                                <p>Enables gyms to manage athletes, memberships, workout plans, and check-ins in one place, supporting both fitness centers and athletes.</p>
+                            </div>
+                            <div id="stocki" class="creation-content">
+                                <h4>Smart Inventory & Business</h4>
+                                <p>Helps businesses manage clients, suppliers, revenues, and inventory while even calculating zakat. A complete platform for financial operations.</p>
+                            </div>
+                            <div id="siyana" class="creation-content">
+                                <h4>Repair Service Management</h4>
+                                <p>Organizes repair services for devices with built-in diagnostics, job tracking, and reporting, helping workshops run more efficiently.</p>
+                            </div>
+                            <div id="tobepro" class="creation-content">
+                                <h4>Task & Event Manager</h4>
+                                <p>Combines to-do lists, calendars, events, and reminders for professionals to stay organized, plan ahead, and increase productivity.</p>
+                            </div>
+                            <div id="wasfa" class="creation-content">
+                                <h4>Medical Management App</h4>
+                                <p>Tailored for doctors to handle appointments, prescriptions, and patient records, ensuring smooth practice management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Websites Column -->
+                <div class="glassmorphism p-8">
+                    <h3 class="text-3xl font-bold text-center mb-8 text-sky-400"><i class="fas fa-globe mr-3"></i>Websites</h3>
+                     <div class="flex flex-col md:flex-row gap-8">
+                        <!-- Left: List of Website Titles -->
+                        <ul class="md:w-1/3 space-y-2 scrollable-list">
+                            <li><button class="creation-list-item w-full text-left active" data-target="neochip">NeoChip Club</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="djaber-port">Djaber's Portfolio</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="kolchitec">Kolchi-Tec Hub</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="kolchitec-store">Kolchi-Tec Store</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="aps">APS Energy</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="koukabon">Koukabon</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="chems">Chems Portfolio</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="nour">Nour's Chocolate</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="angelic">Angelic Cakes</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="ktsocials">KT Socials</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="fluentiness">Fluentiness</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="hdf">HDF Meuble</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="youyou">YouYou Froid</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="taki">Taki Froid</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="nexus">Nexus Tech</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="lunoria">Lunoria Shop</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="belal">Belal Electro</button></li>
+                            <li><button class="creation-list-item w-full text-left" data-target="rayane">Rayane Portfolio</button></li>
+                        </ul>
+                        <!-- Right: Website Details -->
+                        <div class="md:w-2/3 md:pl-4">
+                           <div id="neochip" class="creation-content active">
+                                <h4>Official Scientific Club Site</h4>
+                                <p>Highlights activities, projects, and achievements of the club, connecting students and innovators.</p>
+                                <a href="https://neochipclub.github.io/neochip-2nd/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="djaber-port" class="creation-content">
+                                <h4>My Personal Portfolio</h4>
+                                <p>A showcase of my professional journey, innovations, and technical expertise in robotics and IT.</p>
+                                <a href="https://djabersportfolio.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="kolchitec" class="creation-content">
+                                <h4>Kolchi-Tec Services Hub</h4>
+                                <p>The digital face of the store, offering IT services, device repairs, and online payments.</p>
+                                <a href="https://kolchitec.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="kolchitec-store" class="creation-content">
+                                <h4>Kolchi-Tec E-Store</h4>
+                                <p>An online e-commerce platform for tech products, gadgets, and accessories.</p>
+                                <a href="https://kolchitecestore.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="aps" class="creation-content">
+                                <h4>Renewable Energy Company</h4>
+                                <p>Showcases services in renewable energy, AI, and security systems.</p>
+                                <a href="https://aps-ahras-power-system--djvber.on.websim.com/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="koukabon" class="creation-content">
+                                <h4>Koukabon Platform</h4>
+                                <p>An engaging platform designed for children's education and entertainment.</p>
+                                <a href="https://koukabon.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="chems" class="creation-content">
+                                <h4>Chems Portfolio</h4>
+                                <p>A professional portfolio website showcasing skills and projects.</p>
+                                <a href="https://chemsportfolio.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="nour" class="creation-content">
+                                <h4>Nour's Chocolate</h4>
+                                <p>A delightful website for a confectionery and sweets shop.</p>
+                                <a href="https://nourschocolate.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="angelic" class="creation-content">
+                                <h4>Angelic Cakes</h4>
+                                <p>An elegant showcase for a bakery and custom cake shop.</p>
+                                <a href="https://angeliccakes.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="ktsocials" class="creation-content">
+                                <h4>KT Socials</h4>
+                                <p>A hub for social media services and connectivity.</p>
+                                <a href="https://ktsocials.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="fluentiness" class="creation-content">
+                                <h4>Fluentiness</h4>
+                                <p>A dedicated platform for language learning and fluency.</p>
+                                <a href="https://fluentiness.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="hdf" class="creation-content">
+                                <h4>HDF Meuble</h4>
+                                <p>Furniture and decor store showcase.</p>
+                                <a href="https://hdfmeuble.oneapp.dev/#produits" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="youyou" class="creation-content">
+                                <h4>YouYou Froid</h4>
+                                <p>Professional refrigeration and cooling services.</p>
+                                <a href="https://youyoufroid.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="taki" class="creation-content">
+                                <h4>Taki Froid</h4>
+                                <p>Specialized cooling and air conditioning solutions.</p>
+                                <a href="https://takifroid.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="nexus" class="creation-content">
+                                <h4>Nexus Tech</h4>
+                                <p>Advanced technology solutions and services.</p>
+                                <a href="https://nexustech.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="lunoria" class="creation-content">
+                                <h4>Lunoria Shop</h4>
+                                <p>A modern e-commerce shopping experience.</p>
+                                <a href="https://lunoriashop.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="belalelectro" class="creation-content">
+                                <h4>Belal Electro</h4>
+                                <p>Electronics and appliances retail shop.</p>
+                                <a href="https://belalelectro.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                            <div id="rayane" class="creation-content">
+                                <h4>Rayane Portfolio</h4>
+                                <p>A creative professional portfolio website.</p>
+                                <a href="https://rayaneportfolio.oneapp.dev/" target="_blank" class="text-sky-400 hover:text-sky-300 mt-2 inline-block"><i class="fas fa-external-link-alt mr-1"></i> Visit Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12" style="color: var(--text-primary-color)">Skills</h2>
+            <div class="skills-container">
+                <div data-text="Technical" style="--r:-15;" class="glass skill-card" data-category="Technical Skills" data-skills="Intermediate Programming,AI Tools Utilization,Microcontroller Programming,Internet of Things (IoT) Integration,Cloud Computing Fundamentals,3D Design Modeling & Simulation,Graphic Design,Audio/Video Editing,Renewable Energy Systems,Security & Surveillance Systems">
+                    <i class="fas fa-code"></i>
+                </div>
+                <div data-text="Creative" style="--r:-5;" class="glass skill-card" data-category="Creative Skills" data-skills="Robotics Development,Inventing & Innovating,Short Films Production,Photography & Photo Editing,Gaming & eSports Specials">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div data-text="Practical" style="--r:5;" class="glass skill-card" data-category="Practical Skills" data-skills="Hardware & Software Maintenance,Renewable Energy Optimization,Electronics Repair,Motherboard Repair,Prototyping Graduation Projects,Time Management,Creative Problem Solving,Patience & Crisis Management,Strategic Thinking">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div data-text="Other" style="--r:15;" class="glass skill-card" data-category="Other Skills" data-skills="Martial Arts,Individual & Team Sports,National Innovation Competitions,Lifelong Learning,Social Media Marketing,Multitasking & Organization,Teamwork & Collaboration,Leadership & Project Management,Emotional Intelligence,Multilingual Communication">
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership & Participation -->
+    <section id="leadership" class="section section-secondary">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h2 class="text-4xl font-bold text-center lg:text-left mb-12" style="color: var(--text-primary-color)">Leadership Roles</h2>
+                    <div class="space-y-4">
+                        <div class="glassmorphism p-4 leadership-card"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">2nd President – ALPHA CLUB</h4><p style="color: var(--text-secondary-color)">Led a prestigious scientific club (+50 awards)</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 100ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Manager – Kolchi-Tec Store</h4><p style="color: var(--text-secondary-color)">Co-founder & Manager of a tech retail store</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 200ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Founder – D3D</h4><p style="color: var(--text-secondary-color)">Company for 3D designs and modeling</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 300ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Founder – NeoChip Club</h4><p style="color: var(--text-secondary-color)">Established a new scientific club</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 400ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Founder – LOOLED TEL!VERY</h4><p style="color: var(--text-secondary-color)">Established a local delivery service team</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 500ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Co-founder – ALLSAFE</h4><p style="color: var(--text-secondary-color)">Company for surveillance systems</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 600ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Co-founder – HDAMI</h4><p style="color: var(--text-secondary-color)">Team for short film production</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 700ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">2nd President – ENG</h4><p style="color: var(--text-secondary-color)">Natural energies systems company</p></div>
+                        <div class="glassmorphism p-4 leadership-card" style="transition-delay: 800ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Active Member – APS</h4><p style="color: var(--text-secondary-color)">Intelligent Systems & Creative Problem Solving</p></div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-4xl font-bold text-center lg:text-left mb-12" style="color: var(--text-primary-color)">Participation & Forums</h2>
+                     <div class="space-y-4">
+                        <div class="glassmorphism p-4 participation-card"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Entrepreneurship Camp</h4><p style="color: var(--text-secondary-color)">Higher Council of Youth - Tipaza, 2024</p></div>
+                        <div class="glassmorphism p-4 participation-card" style="transition-delay: 100ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Profession Leaders Camp</h4><p style="color: var(--text-secondary-color)">Higher Council of Youth - Tipaza, 2024</p></div>
+                        <div class="glassmorphism p-4 participation-card" style="transition-delay: 200ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Algerian Youth Gathering</h4><p style="color: var(--text-secondary-color)">Higher Council of Youth - Algiers, 2024</p></div>
+                        <div class="glassmorphism p-4 participation-card" style="transition-delay: 300ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">Souk Ahras's Youth Gathering</h4><p style="color: var(--text-secondary-color)">Higher Council of Youth - Souk Ahras, 2024</p></div>
+                        <div class="glassmorphism p-4 participation-card" style="transition-delay: 400ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">IGOAI Forum</h4><p style="color: var(--text-secondary-color)">International Group of AI - Souk Ahras, 2025</p></div>
+                        <div class="glassmorphism p-4 participation-card" style="transition-delay: 500ms;"><h4 class="font-bold text-lg" style="color: var(--text-primary-color)">National Forum for Youth Innovations</h4><p style="color: var(--text-secondary-color)">Ministry of Youth - Jijel, 2025</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="padding-bottom: 2rem;">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-4" style="color: var(--text-primary-color)">Get In Touch</h2>
+            <p class="text-center text-lg text-sky-400 mb-12 font-semibold">"Innovating today for a smarter, sustainable tomorrow"</p>
+            <div class="max-w-2xl mx-auto glassmorphism p-8">
+                <form id="contact-form" class="space-y-6" novalidate>
+                    <div>
+                        <label for="name" class="sr-only">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" class="form-input" required>
+                        <p id="name-error" class="error-message hidden">Please enter your name.</p>
+                    </div>
+                    <div>
+                        <label for="email" class="sr-only">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Your Email" class="form-input" required>
+                        <p id="email-error" class="error-message hidden">Please enter a valid email address.</p>
+                    </div>
+                    <div>
+                        <label for="message" class="sr-only">Message</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Your Message" class="form-input" required></textarea>
+                        <p id="message-error" class="error-message hidden">Please enter a message.</p>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </div>
+                </form>
+            </div>
+             <div class="max-w-4xl mx-auto text-center mt-12">
+                 <p class="mb-6" style="color: var(--text-secondary-color)">Or reach out through my socials:</p>
+                 <div class="social-icon-wrapper">
+                    <a href="https://www.linkedin.com/in/djaber-louhaidia/" target="_blank" class="social-link" style="--brand-color: #0077B5;">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://www.instagram.com/djvber" target="_blank" class="social-link" style="--brand-color: #E4405F;">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/djaberlhd" target="_blank" class="social-link" style="--brand-color: #1877F2;">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://t.me/djvber" target="_blank" class="social-link" style="--brand-color: #26A5E4;">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send/?phone=%2B213674009476&text&type=phone_number&app_absent=0" target="_blank" class="social-link" style="--brand-color: #25D366;">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="mailto:djaberlhd2001@gmail.com" class="social-link" style="--brand-color: #c71610;">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: var(--bg-secondary-color); border-top: 1px solid var(--border-color)" class="py-4">
+        <div class="container mx-auto px-4 text-center" style="color: var(--text-secondary-color)">
+            <a href="https://neochipclub.github.io/neochip-2nd/" target="_blank" rel="noopener noreferrer" class="font-semibold transition-colors hover:text-sky-400 block">
+                &copy; 2026 Djaber's Portfolio | NeoChip Dev | NeoChip Smart Club - All Rights Reserved.
+            </a>
+            <a href="https://djabersportfolio.oneapp.dev/" target="_blank" rel="noopener noreferrer" class="text-sm mt-2 inline-block hover:text-sky-400 transition-colors">
+                by: Djaber LOUHAIDIA.
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="skills-modal-overlay" class="modal-overlay">
+        <div class="modal-content max-w-2xl">
+            <i id="modal-close-btn" class="fas fa-times modal-close"></i>
+            <h3 id="modal-title" class="text-3xl font-bold text-sky-400 mb-8 text-center"></h3>
+            <div id="modal-skill-list" class="skill-tags-container"></div>
+        </div>
+    </div>
+    
+    <div id="project-modal-overlay" class="modal-overlay">
+        <div class="modal-content max-w-3xl">
+            <i id="project-modal-close-btn" class="fas fa-times modal-close"></i>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <img id="modal-project-img" src="" alt="Project Image" class="rounded-lg w-full h-full object-cover max-h-80">
+                <div>
+                    <h3 id="modal-project-title" class="text-3xl font-bold text-sky-400 mb-4"></h3>
+                    <p id="modal-project-desc" style="color: var(--text-secondary-color)" class="leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="timeline-modal-overlay" class="modal-overlay">
+        <div class="modal-content max-w-xl">
+            <i id="timeline-modal-close-btn" class="fas fa-times modal-close"></i>
+            <h3 id="modal-timeline-title" class="text-3xl font-bold text-sky-400 mb-4 text-center"></h3>
+            <p id="modal-timeline-details" class="text-center leading-relaxed" style="color: var(--text-secondary-color)"></p>
+        </div>
+    </div>
+
+    <!-- CV Modal -->
+    <div id="cv-modal-overlay" class="modal-overlay">
+        <div class="modal-content w-full h-[85vh] max-w-4xl p-0 flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-4 border-b border-gray-700 bg-gray-800/50 backdrop-blur z-10">
+                <h3 class="text-xl font-bold text-sky-400">Curriculum Vitae</h3>
+                <div class="flex items-center gap-4">
+                    <a href="https://files.catbox.moe/vvaw3a.pdf" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-300 hover:text-white transition-colors flex items-center">
+                        <i class="fas fa-download mr-2"></i>Download PDF
+                    </a>
+                    <i id="cv-modal-close-btn" class="fas fa-times text-2xl text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+                </div>
+            </div>
+            <!-- HTML CV Container -->
+            <div class="flex-grow bg-gray-100 overflow-y-auto p-8">
+                <div class="max-w-[210mm] mx-auto bg-white shadow-lg p-[10mm] text-gray-800 font-sans text-sm leading-relaxed" id="html-cv-content">
+                    <!-- Header -->
+                    <div class="text-center border-b-2 border-sky-500 pb-6 mb-6">
+                        <h1 class="text-4xl font-bold text-gray-900 uppercase tracking-wide">Djaber LOUHAIDIA</h1>
+                        <p class="text-lg text-sky-600 font-semibold mt-1">HIGHER IT SPECIALIST</p>
+                        <div class="flex justify-center items-center gap-4 mt-3 text-gray-600 text-xs">
+                            <span><i class="fas fa-phone mr-1"></i>+213 674 009 476</span>
+                            <span>|</span>
+                            <span><i class="fas fa-envelope mr-1"></i>djaberlhd2001@gmail.com</span>
+                            <span>|</span>
+                            <span><i class="fas fa-map-marker-alt mr-1"></i>Souk Ahras, Algeria</span>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Summary</h2>
+                        <p class="text-justify text-gray-700">
+                            Innovative Higher IT Specialist and multi-award-winning technologist with a strong background in robotics, AI, electronics, and renewable energy. I have developed advanced systems such as agricultural automation robots, assistive smart devices, autonomous rescue robots, and intelligent security radars. Ranked top of my class and recognized in national competitions, I also founded and led several companies, clubs, and technical teams. I combine technical expertise, creativity, and practical problem-solving to build smart technologies that improve everyday life and address real-world challenges.
+                        </p>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Education</h2>
+                        <div class="mb-3">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Higher IT Specialist</span>
+                                <span>2025 – 2026</span>
+                            </div>
+                            <div class="text-gray-600">Institute of Specialized Professional Training - <span class="italic">In Progress</span></div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>IT Technician</span>
+                                <span>2022 – 2024</span>
+                            </div>
+                            <div class="text-gray-600">Institute of Specialized Professional Training - <span class="italic">Ranked #1st in class</span></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Secondary School</span>
+                                <span>2018 – 2021</span>
+                            </div>
+                            <div class="text-gray-600">Scientific Stream - <span class="italic">Final Grade</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Key Achievements</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <h3 class="font-bold text-gray-800 mb-1">1st Place</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li>Astronomy & AI (Jijel 2025)</li>
+                                    <li>Smart Helping Stick (Souk Ahras 2024)</li>
+                                    <li>Satellite Broadcasting (Oran 2018)</li>
+                                    <li>Eco-Friendly Solar Car (Oran 2015)</li>
+                                    <li>Solar Tracking System (Oran 2012)</li>
+                                    <li>Smart Home/City (Oran 2011)</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-800 mb-1">Other Top Ranks</h3>
+                                <ul class="list-disc list-inside text-gray-700 space-y-1">
+                                    <li><strong>2nd:</strong> Planets Discovery Rover (Jijel 2025)</li>
+                                    <li><strong>3rd:</strong> Smart Radar (2023, 2024), Danger Avoidance Robot (2023)</li>
+                                    <li><strong>4th:</strong> Emergency Response Robot (2023), Clean Energy System (2022)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Professional Experience</h2>
+                        
+                        <!-- 2025 -->
+                         <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Website & WebApps Developer</span>
+                                <span>2025</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Freelance - Modern and creative solutions for everyday usage & problems.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Store Manager</span>
+                                <span>2025</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Kolchi-Tech Store, Algiers - Managed daily operations and customer service.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>SmartPhones & PCs Repair</span>
+                                <span>2025</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Self-Employed, Algiers - Software & Hardware maintenance.</p>
+                        </div>
+
+                        <!-- 2024 -->
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Delivery Rider</span>
+                                <span>2024</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Various Agencies, Algiers - Motorcycle rider.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Ride-hailing Driver</span>
+                                <span>2024</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Yassir / InDrive / Heetch, Algiers.</p>
+                        </div>
+
+                        <!-- 2023 -->
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Security Systems Assistant</span>
+                                <span>2023</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">ALLSAFE, Souk Ahras - Installation assistant and Administrative worker.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Robotics Developer</span>
+                                <span>2023</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Self-Employed, Souk Ahras - Prototyping robots and Graduation Projects.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Freelancer</span>
+                                <span>2023</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Online Services, Souk Ahras - Payments, subscriptions, and digital services.</p>
+                        </div>
+
+                        <!-- 2022 -->
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>PCs Repair Service</span>
+                                <span>2022</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Self-Employed, Souk Ahras - Software & Hardware PC maintenance.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Informatics Store Technician</span>
+                                <span>2022</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Local Store, Souk Ahras - Data recovery, OS installation, drivers.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Library Worker</span>
+                                <span>2022</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">University/Public Library, Souk Ahras - Assisting with essays, thesis, reports.</p>
+                        </div>
+
+                        <!-- 2021 & 2020 -->
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>3D Designer</span>
+                                <span>2021</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Freelance, Souk Ahras - Modeling & designing 3D concepts for industrial projects.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Audio/Video Editor</span>
+                                <span>2020</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Freelance, Annaba - Editing techniques and basics.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Graphic Designer</span>
+                                <span>2020</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Freelance, Souk Ahras - Photoshop basics.</p>
+                        </div>
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold text-gray-900">
+                                <span>Gaming Room Assistant</span>
+                                <span>2020</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Local Business, Annaba - Assist players, transactions, help services.</p>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Skills</h2>
+                        
+                        <!-- Technical -->
+                        <div class="mb-3">
+                            <h4 class="text-sm font-bold text-gray-800 mb-1">Technical Skills</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Programming</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">AI Tools Utilization</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">IoT Integration</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Microcontroller Programming</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Cloud Computing</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">3D Design & Modeling</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Graphic Design</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Audio/Video Editing</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Renewable Energy Systems</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Security Systems</span>
+                            </div>
+                        </div>
+
+                        <!-- Practical -->
+                        <div class="mb-3">
+                            <h4 class="text-sm font-bold text-gray-800 mb-1">Practical Skills</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Hardware & Software Maintenance</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Renewable Energy Optimization</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Electronics Repair</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Motherboard Repair (DC)</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Prototyping</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Crisis Management</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Creative Problem Solving</span>
+                            </div>
+                        </div>
+
+                        <!-- Creative -->
+                         <div class="mb-3">
+                            <h4 class="text-sm font-bold text-gray-800 mb-1">Creative Skills</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Robotics Development</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Inventing & Innovating</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Short Films Production</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Photography</span>
+                                <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Gaming</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Skills</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Programming</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">AI Tools</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">IoT</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Microcontrollers</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Robotics</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Electronics Repair</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">3D Modeling</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Crisis Management</span>
+                            <span class="bg-gray-200 text-gray-800 px-2 py-1 rounded text-xs font-semibold">Leadership</span>
+                        </div>
+                    </div>
+                     <!-- Leadership -->
+                    <div class="mb-6">
+                        <h2 class="text-lg font-bold text-sky-600 uppercase border-b border-gray-300 pb-1 mb-2">Leadership</h2>
+                         <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li><strong>2nd President:</strong> ALPHA CLUB (Scientific Club, +50 awards)</li>
+                            <li><strong>Founder:</strong> NeoChip (Scientific Club)</li>
+                            <li><strong>Co-founder:</strong> ALLSAFE (Surveillance Systems)</li>
+                            <li><strong>Founder:</strong> D3D (3D designs & modeling)</li>
+                            <li><strong>Manager:</strong> Kolchi-Tec Store</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- HERO ANIMATION & SOUND ---
+            const nameSpans = document.querySelectorAll('#hero-name span');
+            nameSpans.forEach((span, index) => {
+                span.style.animationDelay = `${index * 0.05}s`;
+            });
+
+            const sloganButton = document.querySelector('#hero-slogan .button');
+            const sloganAudio = document.getElementById('slogan-audio');
+            sloganButton.addEventListener('click', () => {
+                sloganAudio.play().catch(e => console.error("Could not play slogan audio.", e));
+            });
+
+             // --- LOGO ANIMATION & SOUND ---
+            const headerLogo = document.getElementById('header-logo');
+            const logoClickSound = document.getElementById('logo-click-sound');
+            headerLogo.addEventListener('click', (e) => {
+                logoClickSound.play().catch(err => console.error("Could not play logo audio:", err));
+            });
+            
+            // --- THEME TOGGLE ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+            const themeIcon = themeToggleBtn.querySelector('i');
+            const mobileThemeIcon = mobileThemeToggleBtn?.querySelector('i');
+            const html = document.documentElement;
+
+            const applyTheme = (theme) => {
+                if (theme === 'dark') {
+                    html.classList.remove('light');
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    if(mobileThemeIcon) {
+                        mobileThemeIcon.classList.remove('fa-moon');
+                        mobileThemeIcon.classList.add('fa-sun');
+                    }
+                } else {
+                    html.classList.add('light');
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    if(mobileThemeIcon) {
+                        mobileThemeIcon.classList.remove('fa-sun');
+                        mobileThemeIcon.classList.add('fa-moon');
+                    }
+                }
+            };
+            
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            applyTheme(savedTheme);
+
+            const toggleThemeHandler = () => {
+                const newTheme = html.classList.contains('light') ? 'dark' : 'light';
+                localStorage.setItem('theme', newTheme);
+                applyTheme(newTheme);
+            };
+
+            themeToggleBtn.addEventListener('click', toggleThemeHandler);
+            if(mobileThemeToggleBtn) mobileThemeToggleBtn.addEventListener('click', toggleThemeHandler);
+
+            // --- MOBILE MENU LOGIC ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if(mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    } else {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    }
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    });
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // --- SMOOTH SCROLL & NAV ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('header .nav-link');
+            const activateNav = () => {
+                let index = sections.length;
+                while(--index && window.scrollY + 100 < sections[index].offsetTop) {}
+                navLinks.forEach((link) => link.classList.remove('active'));
+                if(index > -1 && navLinks[index]) {
+                   navLinks[index].classList.add('active');
+                }
+            };
+            window.addEventListener('scroll', activateNav);
+            activateNav();
+
+            // --- SCROLL ANIMATIONS ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.timeline-item, .leadership-card, .participation-card').forEach(item => {
+                observer.observe(item);
+            });
+
+            // --- ABOUT ME TABS ---
+            const tabs = document.querySelectorAll('.about-tab');
+            const contents = document.querySelectorAll('.about-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+            
+            // --- GENERIC MODAL LOGIC ---
+            function setupModal(triggerSelector, modalOverlayId, setupFunction, closeFunction) {
+                const triggers = document.querySelectorAll(triggerSelector);
+                const modalOverlay = document.getElementById(modalOverlayId);
+                if (!modalOverlay) return;
+                const closeModalBtn = modalOverlay.querySelector('.modal-close');
+
+                // Support both multiple triggers (NodeList) or a single element
+                const elements = triggers.length !== undefined ? triggers : [triggers];
+
+                elements.forEach(trigger => {
+                    trigger.addEventListener('click', (e) => {
+                        // If it's a button inside a form or link, prevent default behavior if needed
+                        // e.preventDefault(); 
+                        if(setupFunction) setupFunction(trigger);
+                        modalOverlay.classList.add('visible');
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                const closeModal = () => {
+                    modalOverlay.classList.remove('visible');
+                    document.body.style.overflow = '';
+                    if(closeFunction) closeFunction();
+                };
+
+                closeModalBtn.addEventListener('click', closeModal);
+                modalOverlay.addEventListener('click', e => {
+                    if (e.target === modalOverlay) closeModal();
+                });
+            }
+
+            // --- SKILLS MODAL ---
+            setupModal('.skill-card', 'skills-modal-overlay', (trigger) => {
+                const modalTitle = document.getElementById('modal-title');
+                const skillListContainer = document.getElementById('modal-skill-list');
+                modalTitle.textContent = trigger.dataset.category;
+                skillListContainer.innerHTML = '';
+                trigger.dataset.skills.split(',').forEach((skill, index) => {
+                    const skillTag = document.createElement('div');
+                    skillTag.className = 'skill-tag';
+                    skillTag.textContent = skill.trim();
+                    skillTag.style.animationDelay = `${index * 0.05}s`;
+                    skillListContainer.appendChild(skillTag);
+                });
+            });
+            
+            // --- PROJECT DETAILS MODAL ---
+            setupModal('.project-card', 'project-modal-overlay', (trigger) => {
+                document.getElementById('modal-project-img').src = trigger.dataset.imgSrc;
+                document.getElementById('modal-project-title').textContent = trigger.querySelector('h3').textContent;
+                document.getElementById('modal-project-desc').textContent = trigger.dataset.longDesc;
+            });
+
+            // --- TIMELINE DETAILS MODAL ---
+            setupModal('.timeline-clickable', 'timeline-modal-overlay', (trigger) => {
+                const parentItem = trigger.closest('.timeline-item');
+                document.getElementById('modal-timeline-title').textContent = parentItem.dataset.title;
+                document.getElementById('modal-timeline-details').textContent = parentItem.dataset.details;
+            });
+
+            // --- CV MODAL LOGIC ---
+            const cvBtn = document.getElementById('view-cv-btn');
+            const cvModal = document.getElementById('cv-modal-overlay');
+            const cvClose = document.getElementById('cv-modal-close-btn');
+            
+            if(cvBtn && cvModal) {
+                cvBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    cvModal.classList.add('visible');
+                    document.body.style.overflow = 'hidden';
+                });
+                
+                const closeCv = () => {
+                    cvModal.classList.remove('visible');
+                    document.body.style.overflow = '';
+                };
+                
+                cvClose.addEventListener('click', closeCv);
+                cvModal.addEventListener('click', (e) => {
+                    if(e.target === cvModal) closeCv();
+                });
+            }
+
+            // --- CREATIONS TABS ---
+            function setupCreationTabs(listSelector, contentContainerSelector) {
+                const listItems = document.querySelectorAll(listSelector);
+                const contentContainer = document.querySelector(contentContainerSelector);
+                if (!contentContainer) return;
+                const contents = contentContainer.querySelectorAll('.creation-content');
+
+                listItems.forEach(item => {
+                    item.addEventListener('mouseover', () => {
+                        listItems.forEach(i => i.classList.remove('active'));
+                        contents.forEach(c => c.classList.remove('active'));
+                        item.classList.add('active');
+                        const targetContent = document.getElementById(item.dataset.target);
+                        if(targetContent) targetContent.classList.add('active');
+                    });
+                });
+            }
+            setupCreationTabs('.xl\\:grid-cols-2 > div:first-of-type .creation-list-item', '.xl\\:grid-cols-2 > div:first-of-type .md\\:w-2\\/3');
+            setupCreationTabs('.xl\\:grid-cols-2 > div:last-of-type .creation-list-item', '.xl\\:grid-cols-2 > div:last-of-type .md\\:w-2\\/3');
+            
+            // --- CONTACT FORM LOGIC ---
+            const form = document.getElementById('contact-form');
+            const toast = document.getElementById('toast');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get values
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if(!name || !email || !message) {
+                     showToast("Please fill in all fields.", 'error');
+                     return;
+                }
+
+                // Construct WhatsApp URL
+                const text = `*New Portfolio Contact*%0A%0A*Name:* ${name}%0A*Email:* ${email}%0A*Message:* ${message}`;
+                const whatsappUrl = `https://wa.me/213674009476?text=${text}`;
+                
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+                
+                showToast("Redirecting to WhatsApp...", 'success');
+                form.reset();
+            });
+
+            function showToast(message, type) {
+                toast.textContent = message;
+                toast.className = type;
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
